@@ -112,6 +112,8 @@ def build_prompt(kb_md: str, domain: str, idea: str) -> str:
     # the knowledge base is written by whoever wants a domain, so the wording varies.
     sys.path.insert(0, str(ROOT / "src"))
     from idea_forge.consensus_check import locate_sections
+import utils.transport
+import utils.session
     found = locate_sections(kb_md)
     pitfalls = found["错误直觉"][0] if "错误直觉" in found else "常见误区 / 错误直觉"
 
